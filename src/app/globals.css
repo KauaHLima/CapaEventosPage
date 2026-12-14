@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+:root {
+  /* Daytime Editorial Sports Palette — Never pure #000000 */
+  --bg-base: #f8f9fa;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f1f3f5;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Official Capa Eventos Brand Palette */
+  --brand-primary: #0066b3;
+  --brand-primary-hover: #005291;
+  --brand-primary-active: #004275;
+  --brand-urgency: #d71920;
+  --brand-urgency-hover: #b8141a;
+
+  /* Editorial Typography Neutrals (WCAG AA/AAA) */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  /* Semantic Status */
+  --status-success: #059669;
+  --status-warning: #d97706;
+  --status-error: #d71920;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-asphalt: var(--bg-base);
+  --color-surface: var(--bg-surface);
+  --color-surface-elevated: var(--bg-surface-elevated);
+  --color-capa-blue: var(--brand-primary);
+  --color-capa-blue-hover: var(--brand-primary-hover);
+  --color-capa-blue-active: var(--brand-primary-active);
+  --color-start-red: var(--brand-urgency);
+  --color-start-red-hover: var(--brand-urgency-hover);
+  --color-ink-primary: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-line-subtle: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Display typography utility */
+.font-display-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+}
+
+/* Crisp editorial card token */
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Accessible high-contrast focus ring */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* Prevent iOS Safari zoom on form focus */
+input,
+select,
+textarea {
+  font-size: max(1rem, 16px);
+}
+
+/* GPU-only infinite marquee animation */
+@keyframes capa-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.capa-marquee-track {
+  animation: capa-marquee 34s linear infinite;
+  will-change: transform;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .capa-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
